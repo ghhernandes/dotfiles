@@ -84,8 +84,11 @@
     extraPackages = [
       pkgs.intel-media-driver
       pkgs.vpl-gpu-rt
+      pkgs.intel-compute-runtime # OpenCL, which DaVinci Resolve needs to find a GPU
     ];
   };
+
+  environment.systemPackages = [ pkgs.clinfo ]; # `clinfo` lists the OpenCL devices
 
   users.users.gh = {
     isNormalUser = true;
